@@ -1,8 +1,46 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 Awesome Gallery App
 
-# Getting Started
+A professional React Native image gallery application with advanced features including image selection, full-screen viewing with zoom/pan, and persistent storage.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ✨ Features
+
+- **Image Selection**: Pick single or multiple images from device gallery
+- **Grid Display**: Beautiful 3-column grid layout with equal spacing
+- **Full-Screen Viewer**: View images in full-screen with pinch-to-zoom and pan
+- **Edit Mode**: Select and delete multiple images
+- **Persistent Storage**: Images remain after app restart using AsyncStorage
+- **Interactive UI**:
+  - Smooth animations and transitions
+  - Tap to hide/show controls in full-screen view
+  - Visual selection indicators
+  - Pagination dots for multiple images
+- **Professional Design**: Modern, clean UI with attention to detail
+
+## 🏗️ Architecture
+
+### Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ImageCard.tsx   # Grid image card with selection
+│   └── ScreenView.tsx  # Base screen wrapper
+├── screens/            # Main app screens
+│   ├── GalleryScreen.tsx        # Main gallery view
+│   └── FullScreenImage.tsx      # Full-screen image viewer
+├── navigation/         # Navigation configuration
+│   └── AppNavigator.tsx
+├── utils/             # Utilities and helpers
+│   ├── storage.ts     # AsyncStorage persistence
+│   ├── helper.ts      # Responsive scaling functions
+│   └── types.ts       # TypeScript type definitions
+└── constants/         # App constants
+    └── Colors.ts      # Color palette
+```
+
+## 🚀 Getting Started
+
+> **Note**: Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
 ## Step 1: Start Metro
 
@@ -57,6 +95,131 @@ npm run ios
 # OR using Yarn
 yarn ios
 ```
+
+## 📦 Dependencies
+
+### Core Dependencies
+
+- **React Native 0.79**: Latest stable version
+- **React Navigation**: Native stack navigation
+- **react-native-image-picker**: Image selection from gallery
+- **react-native-image-viewing**: Full-screen image viewer with zoom
+- **AsyncStorage**: Local data persistence
+- **react-native-vector-icons**: Icon library
+
+### Dev Dependencies
+
+- **TypeScript**: Type safety
+- **ESLint**: Code linting
+- **Jest**: Unit testing
+
+## 🎨 Key Features Implementation
+
+### 1. Image Selection
+
+Uses `react-native-image-picker` to access device gallery with proper permissions handling.
+
+### 2. Grid Layout
+
+3-column responsive grid using FlatList with:
+
+- Equal spacing between items
+- Aspect ratio maintained
+- Optimized rendering with `memo` and `useCallback`
+
+### 3. Full-Screen Viewer
+
+- Pinch-to-zoom and pan gestures
+- Swipe between images
+- Tap to hide/show controls
+- Smooth fade animations
+- Pagination indicators
+
+### 4. Edit Mode
+
+- Long-press or tap Edit button to enter selection mode
+- Visual selection indicators with animations
+- Bulk delete with confirmation dialog
+
+### 5. Data Persistence
+
+AsyncStorage implementation for:
+
+- Saving selected images
+- Loading on app restart
+- Error handling
+
+## 🔧 Technical Highlights
+
+- **Performance Optimizations**:
+
+  - React.memo for component memoization
+  - useCallback for function memoization
+  - useMemo for expensive computations
+  - Proper cleanup in useEffect hooks
+
+- **Type Safety**:
+
+  - Full TypeScript implementation
+  - Proper interface definitions
+  - Type-safe navigation
+
+- **Code Quality**:
+
+  - Clean code principles
+  - Separation of concerns
+  - Reusable components
+  - Proper error handling
+
+- **UX Enhancements**:
+  - Smooth animations using Animated API
+  - InteractionManager for smooth transitions
+  - Responsive design
+  - Accessibility labels
+
+## 📱 Permissions
+
+### Android
+
+Already configured in `AndroidManifest.xml`:
+
+```xml
+<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+```
+
+### iOS
+
+Add to `Info.plist`:
+
+```xml
+<key>NSPhotoLibraryUsageDescription</key>
+<string>This app needs access to your photo library to display images.</string>
+```
+
+## 🧪 Testing
+
+```sh
+# Run tests
+npm test
+
+# Run tests with coverage
+npm test -- --coverage
+```
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👨‍💻 Author
+
+Created as an interview assignment demonstrating:
+
+- React Native proficiency
+- Clean code practices
+- UI/UX design skills
+- Performance optimization
+- TypeScript expertise
 
 If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
 
